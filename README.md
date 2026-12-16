@@ -43,3 +43,18 @@ The chart shows hourly average power in kW. CSV energy values are kWh over each 
 ## Verification
 
 Run node test.js to check the energy balance, battery limits, grid availability and planner objective across 360 scenarios. The browser app itself requires no Node installation.
+
+## Reproduce the battery experiment
+
+Run `node experiment.js > results.csv` with Node.js. The script writes one row per scenario and prints summary counts to standard error. Compare the output with [the published results](scenarios.csv).
+
+The experiment crosses three weather patterns, four solar capacities, five battery sizes, three demand levels and two grid conditions. Every combination has equal weight. The planner and battery-first policy start each pair with the same stored energy.
+
+| Simulated day | Result across 180 cases |
+| --- | --- |
+| Outage from 19:00 to 22:00 | Planning reduced unmet demand in 111 cases. In 14 of those cases it removed the entire shortfall. |
+| Uninterrupted grid | Planning reduced average grid cost by $0.62 per day. |
+
+The trade-off is visible with clear skies, an 8 kW array, 16 kWh battery and baseline demand. Planning covered 2.9 kWh that would have gone unserved during the outage, while grid cost rose from $1.13 to $1.89.
+
+These are model comparisons under perfect foresight. The grid includes zero-capacity controls and does not represent a population of real households.
