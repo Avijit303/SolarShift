@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SolarShift | Microgrid simulator</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ec;color:#153a33;font:15px "Segoe UI",sans-serif}main{width:min(1220px,93%);margin:auto}header,.flex,nav,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:78px;border-bottom:1px solid #cfd7cd}strong{font-size:23px;letter-spacing:-1px}strong span{display:inline-block;background:#ffd359;padding:3px 9px;border-radius:50%;margin-right:9px}button,select{font-size:14px;font-family:inherit;font-weight:600;color:inherit;background:transparent;cursor:pointer;border:1px solid #c9d3c9;border-radius:10px;padding:11px 16px}button:hover{background:#e0ebde}button.primary{background:#153a33;color:white}h1{font-size:clamp(29px,4vw,47px);font-weight:600;letter-spacing:-2px;margin:26px 0 5px}p{margin:0 0 22px;color:#566e65;line-height:1.55}.layout{display:grid;grid-template-columns:285px minmax(0,1fr);gap:20px}aside,article,.plot,.note{border-radius:20px}aside,article{background:#fffef8;border:1px solid #e2e2d6;padding:21px}aside{display:flex;flex-direction:column;gap:21px}h2{font-size:18px;margin:0;font-weight:600}label{font-weight:500;display:block}select,input[type=range]{width:100%;margin-top:10px;accent-color:#167659}input[type=checkbox]{accent-color:#167659;width:17px;height:17px;vertical-align:middle}select{font-size:15px}small,.legend{font-size:13px;color:#5c7269}aside small{display:block;margin:5px 0}hr{border:none;border-top:1px solid #dde3d9;margin:0}output{font-weight:700;color:#167659}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}article b{display:block;font-size:clamp(22px,2.6vw,36px);font-weight:600;letter-spacing:-1px;margin:3px 0}.plot{background:#103a33;color:#f6f7e9;padding:21px 24px;margin:15px 0}.legend{justify-content:flex-start;color:#d3e4db;gap:17px;flex-wrap:wrap;margin:12px 0 0}.legend b{margin-right:4px}svg{width:100%;display:block;touch-action:pan-y}#hour{margin:0;accent-color:#ffda6c}#detail{font-size:14px;color:#d1eae2;min-height:20px;margin-top:10px}#time{color:#ffda6c;font-weight:600}.note{padding:16px 21px;background:#e1ecdb;line-height:1.55}footer{margin:20px 0;font-size:13px;color:#557168}#policy{font-size:14px}#policy small{font-weight:400}button:focus-visible{outline:3px solid #ca832b}
+@media(max-width:840px){.layout{display:flex;flex-direction:column}aside{display:grid;grid-template-columns:1fr 1fr;gap:14px}aside h2,aside hr{display:none}article{padding:12px}.plot{padding:15px}header{height:68px}nav{gap:4px}button{padding:9px}.stats{gap:6px}small{font-size:12px}}
+@media(max-width:520px){.stats article{padding:9px 6px}article small:last-child{font-size:10px;display:block}aside{padding:13px;font-size:13px}strong{font-size:19px}strong span{display:none}select{padding:8px;font-size:13px}article b{font-size:21px}main{width:95%}.legend{gap:7px;font-size:11px}.plot{padding:12px}h2{font-size:16px}#detail{line-height:1.6}}
+</style></head>
+<body><main><header><strong><span>☀</span>SolarShift</strong><nav><button id="reset">Reset</button><button id="export" class="primary">Export CSV ↓</button></nav></header>
+<h1>Can solar keep the lights on?</h1>
+<p>Run a day on a solar microgrid. Change the weather, size your battery and test an evening power cut.</p>
+<div class="layout"><aside id="controls"><h2>Scenario</h2>
+<label>Weather<select id="weather"><option value="clear">Clear skies</option><option value="cloud">Midday clouds</option><option value="rain">Rain all day</option></select></label>
+<label><span class="flex">Solar array <output id="pv"></output></span><input id="panels" type="range" min="0" max="16" value="8"></label>
+<label><span class="flex">Battery <output id="storage"></output></span><input id="capacity" type="range" min="0" max="32" value="16"></label>
+<label><span class="flex">Demand <output id="use"></output></span><input id="demand" type="range" min="50" max="180" step="5" value="100"></label><hr>
+<label><input id="outage" type="checkbox" checked> Grid outage <small>19:00 – 22:00 local time</small></label>
+<label>Battery strategy<select id="policy"><option value="plan">Plan ahead</option><option value="auto">Use battery first</option></select><small id="strategy"></small></label></aside>
+<div><div class="stats"><article><small>Solar output</small><b id="sun"></b><small>kWh generated</small></article><article><small>Grid cost</small><b id="cost"></b><small>Simulated USD</small></article><article><small>Unmet load</small><b id="loss"></b><small>kWh unserved</small></article></div>
+<div class="plot"><div class="flex"><h2>Power through the day</h2><span id="time"></span></div>
+<div class="legend"><span><b style="color:#ffd760">●</b>Solar</span><span><b style="color:#eaf8f4">●</b>Demand</span><span><b style="color:#57d6b0">●</b>Grid</span><span id="shade"><b style="color:#ff9983">▧</b>Outage</span></div>
+<svg viewBox="0 0 800 260" id="chart" role="img" aria-label="Solar output, demand and grid power by hour"></svg>
+<input aria-label="Inspect hour" type="range" min="0" max="23" value="19" id="hour"><div id="detail"></div></div>
+<div class="note" aria-live="polite" id="insight"></div></div></div>
+<footer>Educational simulation · Synthetic hourly data · Same starting charge for both strategies · No live energy prices</footer>
+</main><script src="model.js"></script><script src="app.js"></script></body></html>
+
