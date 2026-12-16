@@ -1,0 +1,10 @@
+{
+  "name": "@avijit303/solarshift",
+  "version": "1.0.0",
+  "description": "Hourly solar microgrid simulation and battery scheduling",
+  "main": "model.js",
+  "files": ["model.js", "app.js", "index.html", "preview.png", "test.js"],
+  "scripts": {"test": "node test.js"},
+  "repository": {"type": "git", "url": "git+https://github.com/Avijit303/SolarShift.git"},
+  "publishConfig": {"registry": "https://npm.pkg.github.com"}
+}

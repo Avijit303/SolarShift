@@ -4,6 +4,27 @@
 
 Explore a single day of solar production, battery dispatch and household demand. Open index.html in a browser. No dependencies, accounts or network requests.
 
+## Download or install
+
+[Download SolarShift for offline use](https://github.com/Avijit303/SolarShift/releases/latest/download/SolarShift-offline.zip). Extract the ZIP and open SolarShift.html in a modern browser.
+
+### JavaScript package
+
+Install the simulation engine directly from the release without a registry login.
+
+~~~sh
+npm install https://github.com/Avijit303/SolarShift/releases/download/v1.0.0/avijit303-solarshift-1.0.0.tgz
+~~~
+
+~~~js
+const simulate = require('@avijit303/solarshift')
+const day = simulate({ weather: 'cloud', panels: 8, capacity: 16, demand: 1, outage: true, policy: 'plan' })
+console.log(day.cost, day.missing, day.rows.length)
+~~~
+
+Use clear, cloud or rain for weather. Panels are rated in kW (0 to 16), capacity is an integer from 0 to 32 kWh, and demand is a multiplier from 0.5 to 1.8. Use plan for optimized dispatch or auto for battery-first operation. Each call returns 24 hourly rows and totals for cost, missing energy, load, solar and grid imports.
+
+
 ## Try an experiment
 
 1. Keep clear skies, 8 kW of solar, 16 kWh of storage and the evening outage.
